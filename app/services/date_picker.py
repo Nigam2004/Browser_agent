@@ -41,3 +41,6 @@ async def select_date_picker(page, dob: str,selector:str):
 ).filter(
     has_text=re.compile(rf"^\s*{int(day)}\s*$")
 ).click()
+
+
+

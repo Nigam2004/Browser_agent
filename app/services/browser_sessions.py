@@ -74,3 +74,14 @@ async def close_session(thread_id: str) -> None:
 async def close_all_sessions() -> None:
     for thread_id in list(SESSIONS):
         await close_session(thread_id)
+
+async def handle_dialog(dialog):
+    print("dialog:",dialog)
+    """Handle JavaScript alert/confirm dialogs."""
+
+    print("JAVASCRIPT DIALOG DETECTED:", dialog.type)
+
+    if dialog.type in ("alert", "confirm"):
+        await dialog.accept()
+    else:
+        await dialog.dismiss()

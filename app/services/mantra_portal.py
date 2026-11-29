@@ -3,7 +3,7 @@ from pathlib import Path
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 
 from app.core.config import settings
-from app.services.browser_sessions import create_session, get_session
+from app.services.browser_sessions import create_session, get_session,handle_dialog
 from app.services.selectors import selectors
 
 
@@ -28,26 +28,9 @@ async def open_login(thread_id: str) -> dict:
             wait_until="domcontentloaded",
             timeout=settings.timeout_ms,
         )
-        # print("mantra opened ")
-        # await session.page.locator('input[type="text"]').wait_for(
-        #     state="visible", timeout=settings.timeout_ms
-        # )
-        # await session.page.locator('input[type="text"]').fill(session.username)
-        # print("id filled")
-        # await session.page.locator('input[type="password"]').wait_for(
-        #     state="visible", timeout=settings.timeout_ms
-        # )
-        # await session.page.locator('input[type="password"]').fill(session.password)
-        # print("password filled")
-        username_field = session.page.locator(
-        'input[type="email"], input[type="text"]'
-        ).first
-        
-        password_field =  session.page.locator(
-                        'input[type="password"]'
-                    ).first
-                   
-                    # Check login fields
+        username_field = session.page.locator('input[type="email"], input[type="text"]').first
+        password_field =  session.page.locator('input[type="password"]').first
+        # Check login fields
         if await username_field.count() == 0:
             print("Username field not found")
             await  session.page.pause()
@@ -58,7 +41,7 @@ async def open_login(thread_id: str) -> dict:
             await  session.page.pause()
             return
         
-                    # Fill login details
+        # Fill login details
         await username_field.fill("md@technomachinetools.in")
         await password_field.fill("Technotools@202")
         
@@ -168,22 +151,8 @@ async def fill_login_credentials(
 async def open_add_worker(thread_id: str) -> dict:
     session = get_session(thread_id)
     page = session.page
-
+    page.on("dialog",handle_dialog)
     async with session.lock:
-        # if selectors.add_worker:
-        #     target = page.locator(selectors.add_worker)
-        # else:
-        #     target = page.get_by_role("button", name=" Add").first
-        # print(target)
-
-        # await target.wait_for(state="visible", timeout=settings.timeout_ms)
-        # print("timeout")
-        # await target.click()
-        # print("clicked")
-        # try:
-        #     await page.wait_for_load_state("domcontentloaded", timeout=8000)
-        # except PlaywrightTimeoutError:
-        #     pass
         await page.goto(
                 'https://mwoc.jindalsteel.com/Master/EmployeeKiosk',
                 wait_until="domcontentloaded",
@@ -191,10 +160,16 @@ async def open_add_worker(thread_id: str) -> dict:
            )
         await page.get_by_role("button", name=" Add").click()
         await page.wait_for_timeout(5000)
-        await page.locator("#AadharCard").fill("388780287998")
-        await page.locator("#FirstName").press_sequentially("nigam",delay=500)
-        await page.locator("#MiddleName").press_sequentially("")
-        await page.locator("#LastName").press_sequentially("bisoyi",delay=500)
+        await page.locator("#AadharCard").press_sequentially("388780287998",delay=150)
+        await page.locator("#AadharCard").press("Tab")
+        await page.wait_for_timeout(5000)
+        first_name=page.locator("#FirstName")
+        value = await first_name.input_value()
+        if value.strip():
+            print("First Name field is filled:", value)
+        else:
+            print("First Name field is empty")
+
     print("Current URL:", page.url)
     print("Page title:", await page.title())
 
