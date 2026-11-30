@@ -1,7 +1,8 @@
 from pathlib import Path
 
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
-
+from app.services.mantra_all_field import mantra_all_selectors
+from app.services.mantra_partial_field import mantra_partial_selectors
 from app.core.config import settings
 from app.services.browser_sessions import create_session, get_session,handle_dialog
 from app.services.selectors import selectors
@@ -160,15 +161,18 @@ async def open_add_worker(thread_id: str) -> dict:
            )
         await page.get_by_role("button", name=" Add").click()
         await page.wait_for_timeout(5000)
-        await page.locator("#AadharCard").press_sequentially("388780287998",delay=150)
+        await page.locator("#AadharCard").press_sequentially("822391475185",delay=150)
         await page.locator("#AadharCard").press("Tab")
         await page.wait_for_timeout(5000)
         first_name=page.locator("#FirstName")
         value = await first_name.input_value()
         if value.strip():
             print("First Name field is filled:", value)
+            await mantra_partial_selectors(page)
         else:
             print("First Name field is empty")
+            await mantra_all_selectors(page)
+
 
     print("Current URL:", page.url)
     print("Page title:", await page.title())

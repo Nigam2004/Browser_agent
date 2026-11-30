@@ -5,7 +5,8 @@ from app.services.date_picker import select_date_picker
 from dotenv import load_dotenv
 from app.services.testing2 import handle_dialog,inspect_aadhaar_response
 from playwright.async_api import async_playwright
-
+from app.services.mantra_partial_field import mantra_partial_selectors
+from app.services.mantra_all_field import mantra_all_selectors
 load_dotenv()
 
 MANTRA_URL = os.getenv("MANTRA_URL")
@@ -88,7 +89,7 @@ async def open_mantra_portal():
             )
             await page.get_by_role("button", name=" Add").click()
             await page.wait_for_timeout(3000)
-            await page.locator("#AadharCard").press_sequentially("356920556096",delay=500)
+            await page.locator("#AadharCard").press_sequentially("388780287998",delay=500)
             await page.wait_for_timeout(1000)
             await page.locator("#AadharCard").press("Tab")
             await page.wait_for_timeout(5000)
@@ -96,8 +97,10 @@ async def open_mantra_portal():
             value = await first_name.input_value()
             if value.strip():
                 print("First Name field is filled:", value)
+                await mantra_partial_selectors(page)
             else:
                  print("First Name field is empty")
+                 await mantra_all_selectors(page)
             # await page.locator("#FirstName").press_sequentially("nigam",delay=500)
             # await page.locator("#MiddleName").press_sequentially("")
             # await page.locator("#LastName").press_sequentially("bisoyi",delay=500)

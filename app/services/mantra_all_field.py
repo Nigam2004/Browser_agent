@@ -239,9 +239,7 @@ async def mantra_all_selectors(page):
             await page.wait_for_timeout(4000)
             await page.get_by_text("Add Worker Worker Type*").screenshot(
                 path="uploads/captcha.png")
-            # await page.get_by_role("button", name="    Save").click()
+            await page.get_by_role("button", name="    Save").click()
         except Exception as exc:
                 print("Portal automation error:", str(exc))
         
-        finally:
-                await page.close()
