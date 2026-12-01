@@ -19,7 +19,7 @@ load_dotenv()
 MANTRA_URL = os.getenv("MANTRA_URL")
 MANTRA_USERNAME = os.getenv("MANTRA_USERNAME")
 MANTRA_PASSWORD = os.getenv("MANTRA_PASSWORD")
-AADHAAR_NUMBER = os.getenv("TEST_AADHAAR_NUMBER")
+AADHAAR_NUMBER = os.getenv("MANTRA_AADHAAR")
 
 
 # --------------------------------------------------
@@ -150,8 +150,8 @@ async def login_to_mantra(page):
     if await password_field.count() == 0:
         raise Exception("Password field not found")
 
-    await username_field.fill("md@technomachinetools.in")
-    await password_field.fill("Technotools@202")
+    await username_field.fill(MANTRA_USERNAME)
+    await password_field.fill(MANTRA_PASSWORD)
 
     print("Login details entered")
 
@@ -194,7 +194,7 @@ async def login_to_mantra(page):
 async def open_add_worker_page(page):
 
     await page.goto(
-        "https://mwoc.jindalsteel.com/Master/EmployeeKiosk",
+        f"{MANTRA_URL.rstrip('/')}/Master/EmployeeKiosk",
         wait_until="domcontentloaded",
         timeout=60000
     )
@@ -229,7 +229,7 @@ async def enter_aadhaar_number(page):
     await aadhaar_input.fill("")
 
     await aadhaar_input.press_sequentially(
-        "388780287998",
+        AADHAAR_NUMBER,
         delay=150
     )
 

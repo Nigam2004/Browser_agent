@@ -15,6 +15,7 @@ class Settings:
     mantra_url = env("MANTRA_URL")
     mantra_username = env("MANTRA_USERNAME")
     mantra_password = env("MANTRA_PASSWORD")
+    mantra_aadhaar = env("MANTRA_AADHAAR")
 
     headless = env("BROWSER_HEADLESS", "false").lower() == "true"
     timeout_ms = int(env("BROWSER_TIMEOUT_MS", "60000"))

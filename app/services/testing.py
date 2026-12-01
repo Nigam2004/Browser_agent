@@ -12,6 +12,7 @@ load_dotenv()
 MANTRA_URL = os.getenv("MANTRA_URL")
 MANTRA_USERNAME = os.getenv("MANTRA_USERNAME")
 MANTRA_PASSWORD = os.getenv("MANTRA_PASSWORD")
+MANTRA_AADHAAR = os.getenv("MANTRA_AADHAAR")
 
 
 async def open_mantra_portal():
@@ -61,8 +62,8 @@ async def open_mantra_portal():
                 return
 
             # Fill login details
-            await username_field.fill("md@technomachinetools.in")
-            await password_field.fill("Technotools@202")
+            await username_field.fill(MANTRA_USERNAME)
+            await password_field.fill(MANTRA_PASSWORD)
 
             print("Login details entered")
 
@@ -83,13 +84,15 @@ async def open_mantra_portal():
             # await page.locator("#div_LeftMenu").get_by_role("https://mwoc.jindalsteel.com/Master/EmployeeKiosk", name="Add Worker").click()
             print("wait 4sec")
             await page.goto(
-                'https://mwoc.jindalsteel.com/Master/EmployeeKiosk',
+                f"{MANTRA_URL.rstrip('/')}/Master/EmployeeKiosk",
                 wait_until="domcontentloaded",
                 timeout=60000
             )
             await page.get_by_role("button", name=" Add").click()
             await page.wait_for_timeout(3000)
-            await page.locator("#AadharCard").press_sequentially("388780287998",delay=500)
+            if not MANTRA_AADHAAR:
+                raise ValueError("MANTRA_AADHAAR missing in .env")
+            await page.locator("#AadharCard").press_sequentially(MANTRA_AADHAAR,delay=500)
             await page.wait_for_timeout(1000)
             await page.locator("#AadharCard").press("Tab")
             await page.wait_for_timeout(5000)

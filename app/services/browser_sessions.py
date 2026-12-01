@@ -33,14 +33,15 @@ async def create_session(
     password: str,
     headless: bool,
 ) -> BrowserSession:
-    print("session creted started")
     if thread_id in SESSIONS:
         await close_session(thread_id)
 
     pw = await async_playwright().start()
-    print("async_playwright started")
-    browser = await pw.chromium.launch(headless=headless)
-    print("browser started")
+    try:
+        browser = await pw.chromium.launch(headless=headless)
+    except Exception:
+        await pw.stop()
+        raise
     context = await browser.new_context()
     page = await context.new_page()
 
@@ -76,11 +77,7 @@ async def close_all_sessions() -> None:
         await close_session(thread_id)
 
 async def handle_dialog(dialog):
-    print("dialog:",dialog)
     """Handle JavaScript alert/confirm dialogs."""
-
-    print("JAVASCRIPT DIALOG DETECTED:", dialog.type)
-
     if dialog.type in ("alert", "confirm"):
         await dialog.accept()
     else:
