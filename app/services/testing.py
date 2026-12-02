@@ -62,8 +62,8 @@ async def open_mantra_portal():
                 return
 
             # Fill login details
-            await username_field.fill(MANTRA_USERNAME)
-            await password_field.fill(MANTRA_PASSWORD)
+            await username_field.fill("md@technomachinetools.in")
+            await password_field.fill("Technotools@202")
 
             print("Login details entered")
 
@@ -92,7 +92,7 @@ async def open_mantra_portal():
             await page.wait_for_timeout(3000)
             if not MANTRA_AADHAAR:
                 raise ValueError("MANTRA_AADHAAR missing in .env")
-            await page.locator("#AadharCard").press_sequentially(MANTRA_AADHAAR,delay=500)
+            await page.locator("#AadharCard").press_sequentially("388780287998",delay=500)
             await page.wait_for_timeout(1000)
             await page.locator("#AadharCard").press("Tab")
             await page.wait_for_timeout(5000)

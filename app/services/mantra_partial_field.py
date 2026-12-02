@@ -1,5 +1,31 @@
+
+from  app.services.field_inspector import find_field_by_label
 from app.services.date_picker import select_date_picker
 async def mantra_partial_selectors(page):
+    address_fields = [
+    "Present Address 1",
+    "Present Address 2",
+    "Present Village",
+    "Present Tehsil",
+    "Present Post",
+    "Present PinCode"
+]
+
+    for field_name in address_fields:
+
+        field = await find_field_by_label(page, field_name)
+
+    if field:
+        value = await field["control"].input_value()
+
+        print({
+            "field": field_name,
+            "locator_id": field["id"],
+            "type": field["tag"],
+            "value": value
+        })
+    else:
+        print(field_name, "not found")
         try:
             #doj date picker
             await select_date_picker(page, "12/11/2026","#DOJ")
@@ -131,12 +157,13 @@ async def mantra_partial_selectors(page):
             # await page.locator("#WageSpecialAllowance").fill("0")
             # await page.wait_for_timeout(2000)
             # #present address
+            
             # await page.get_by_text("Present Country* Please").click()
-            # await page.locator("#s2id_autogen36_search").fill("india")
+            # await page.locator("#s2id_autogen36_search").press_sequentially("india",delay=150)
             # await page.locator("#s2id_autogen36_search").press("Enter")
             # await page.wait_for_timeout(1000)
-            # await page.get_by_text("Present State* Please").click()
-            # await page.locator("#s2id_autogen35_search").fill("odisha")
+            # await page.get_by_text("Present State* Odisha Please").click()
+            # await page.locator("#s2id_autogen35_search").press_sequentially("odisha",delay=150)
             # await page.locator("#s2id_autogen35_search").press("Enter")
             # await page.wait_for_timeout(1000)
             # await page.get_by_text("Present District Present").click()
@@ -149,23 +176,7 @@ async def mantra_partial_selectors(page):
             # await page.locator("#PresPincode").fill("761105")
             # # same as present addres 
             # # await page.locator("#chkSameAsPresent").click()
-            # #permanent address
-            # await page.get_by_text("Permanent Country Please").click()
-            # await page.locator("#s2id_autogen37_search").fill("india")
-            # await page.locator("#s2id_autogen37_search").press("Enter")
-            # await page.wait_for_timeout(1000)
-            # await page.get_by_text("Permanent State* Permanent").click()
-            # await page.locator("#s2id_autogen38_search").fill("odisha")
-            # await page.locator("#s2id_autogen38_search").press("Enter")
-            # await page.wait_for_timeout(1000)
-            # await page.get_by_text("Permanent District* Permanent").click()
-            # await page.locator("#s2id_autogen60_search").fill("angul")
-            # await page.locator("#s2id_autogen60_search").press("Enter")
-            # await page.get_by_role("textbox", name="Permanent Address").fill("mathura,polasara")
-            # await page.get_by_role("textbox", name="Permanent Village*").fill("mathura")
-            # await page.get_by_role("textbox", name="Permanent Tehsil*").fill("polasara")
-            # await page.get_by_role("textbox", name="Permanent Post*").fill("mathura")
-            # await page.locator("#PrmPincode").fill("761105")
+        
             #choose picture
             await page.get_by_role("button", name="Choose File").set_input_files("images\Screenshot 2026-11-25 114113.png")
 
