@@ -1,31 +1,6 @@
 
-from  app.services.field_inspector import find_field_by_label
 from app.services.date_picker import select_date_picker
 async def mantra_partial_selectors(page):
-    address_fields = [
-    "Present Address 1",
-    "Present Address 2",
-    "Present Village",
-    "Present Tehsil",
-    "Present Post",
-    "Present PinCode"
-]
-
-    for field_name in address_fields:
-
-        field = await find_field_by_label(page, field_name)
-
-    if field:
-        value = await field["control"].input_value()
-
-        print({
-            "field": field_name,
-            "locator_id": field["id"],
-            "type": field["tag"],
-            "value": value
-        })
-    else:
-        print(field_name, "not found")
         try:
             #doj date picker
             await select_date_picker(page, "12/11/2026","#DOJ")
@@ -148,32 +123,33 @@ async def mantra_partial_selectors(page):
             await page.get_by_text("Covid19 Vaccine Please Select").click()
             await page.locator("#s2id_autogen50_search").fill("covaxin")
             await page.locator("#s2id_autogen50_search").press("Enter")
+
             #wage information
-            # await page.get_by_text("Wage Type* Please Select Wage").click()
-            # await page.locator("#s2id_autogen56_search").fill("monthly")
-            # await page.locator("#s2id_autogen56_search").press("Enter")
-            # await page.get_by_role("spinbutton", name="Amount*").fill("20000")
-            # await page.get_by_role("spinbutton", name="Minimum Wages Per Day*").fill("580")
-            # await page.locator("#WageSpecialAllowance").fill("0")
-            # await page.wait_for_timeout(2000)
+            await page.locator("#s2id_WageType").click()
+            await page.locator("#s2id_autogen56_search").press_sequentially("monthly",delay=150)
+            await page.locator("#s2id_autogen56_search").press("Enter")
+            await page.get_by_role("spinbutton", name="Amount*").fill("20000")
+            await page.get_by_role("spinbutton", name="Minimum Wages Per Day*").fill("580")
+            await page.locator("#WageSpecialAllowance").fill("0")
+            await page.wait_for_timeout(2000)
+
             # #present address
-            
-            # await page.get_by_text("Present Country* Please").click()
-            # await page.locator("#s2id_autogen36_search").press_sequentially("india",delay=150)
-            # await page.locator("#s2id_autogen36_search").press("Enter")
+            await page.get_by_text("Present Country* Please").click()
+            await page.locator("#s2id_autogen36_search").press_sequentially("india",delay=150)
+            await page.locator("#s2id_autogen36_search").press("Enter")
+            await page.wait_for_timeout(1000)
+            await page.locator("#s2id_PresStateCode").click()
+            await page.locator("#s2id_autogen35_search").press_sequentially("odisha",delay=150)
+            await page.locator("#s2id_autogen35_search").press("Enter")
             # await page.wait_for_timeout(1000)
-            # await page.get_by_text("Present State* Odisha Please").click()
-            # await page.locator("#s2id_autogen35_search").press_sequentially("odisha",delay=150)
-            # await page.locator("#s2id_autogen35_search").press("Enter")
-            # await page.wait_for_timeout(1000)
-            # await page.get_by_text("Present District Present").click()
-            # await page.locator("#s2id_autogen61_search").fill("angul")
-            # await page.locator("#s2id_autogen61_search").press("Enter")
-            # await page.locator("#PresAddress").fill("mathura,polasara")
-            # await page.locator("#PresentVillage").fill("mathura")
-            # await page.get_by_role("textbox", name="Present Village* Present").fill("polasara")
-            # await page.get_by_role("textbox", name="Present Post*").fill("mathura")
-            # await page.locator("#PresPincode").fill("761105")
+            await page.get_by_text("Present District Present").click()
+            await page.locator("#s2id_autogen61_search").press_sequentially("angul",delay=150)
+            await page.locator("#s2id_autogen61_search").press("Enter")
+            await page.locator("#PresAddress").fill("mathura,polasara")
+            await page.locator("#PresentVillage").fill("mathura")
+            await page.get_by_role("textbox", name="Present Village* Present").fill("polasara")
+            await page.get_by_role("textbox", name="Present Post*").fill("mathura")
+            await page.locator("#PresPincode").fill("761105")
             # # same as present addres 
             # # await page.locator("#chkSameAsPresent").click()
         
