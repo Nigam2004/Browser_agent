@@ -55,7 +55,7 @@ async def mantra_partial_selectors(page):
             await page.wait_for_timeout(1000)
             #bank details
             await page.locator("#s2id_BankName > .select2-choice").click()
-            await page.locator("#s2id_autogen28_search").fill("Karnataka Bank")
+            await page.locator("#s2id_autogen28_search").press_sequentially("Karnataka Bank",delay=150)
             await page.locator("#s2id_autogen28_search").press("Enter")
             await page.locator("#BankAccountNo").fill("0332500101244201")
             await  page.locator("#IFSCNo").fill("KARB0000033")
@@ -77,7 +77,7 @@ async def mantra_partial_selectors(page):
             await page.wait_for_timeout(2000)
             #esic
             await page.get_by_text("Covered Under ESIC/WC ESIC").click()
-            await page.locator("#s2id_autogen49_search").fill("esic")
+            await page.locator("#s2id_autogen49_search").press_sequentially("esic",delay=150)
             await page.locator("#s2id_autogen49_search").press("Enter")
             await page.locator("#ESIC").fill("4405162783")
             await page.wait_for_timeout(2000)
