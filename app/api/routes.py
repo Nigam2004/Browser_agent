@@ -3,6 +3,7 @@ from fastapi import APIRouter, HTTPException
 from langgraph.types import Command
 from app.schemas.browser import BrowserStartRequest
 from app.graph.workflow import agent
+from app.core.database import db
 from app.schemas.session import CaptchaSubmission, LoginRetry
 from app.services.browser_sessions import (
     close_all_sessions,
@@ -43,10 +44,14 @@ async def health():
 
 @router.post("/sessions/start")
 async def start_session(request: BrowserStartRequest):
+    existing_thread= await db.document_threads.find_one({
+        "thread_id": request.document_thread_id
+    })
+    print("show_values:",type(existing_thread["values"]["mapped_data"]))
     thread_id = str(uuid4())
     initial_state = {
         "thread_id": thread_id,
-        "worker_profile": request.worker_profile,
+        "worker_profile":existing_thread["values"]["mapped_data"],
         "document_thread_id": request.document_thread_id,
         "retry_count": 0,
         "portal_status": "started"

@@ -4,7 +4,7 @@ from typing import Any
 
 class BrowserStartRequest(BaseModel):
     document_thread_id: str
-    worker_profile: dict[str, Any]
+    user_id: str
 
 
 class BrowserStartResponse(BaseModel):

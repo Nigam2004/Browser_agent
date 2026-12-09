@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -19,6 +19,10 @@ class Settings:
 
     headless = env("BROWSER_HEADLESS", "false").lower() == "true"
     timeout_ms = int(env("BROWSER_TIMEOUT_MS", "60000"))
+
+     # MongoDB configuration
+    mongo_uri = env("MONGO_URI")
+    mongo_db_name = env("MONGO_DB_NAME", "hr_gatepass")
 
     data_dir = BASE_DIR / "data"
     screenshots_dir = BASE_DIR / "screenshots"
