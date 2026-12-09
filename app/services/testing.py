@@ -63,8 +63,8 @@ async def open_mantra_portal():
                 return
 
             # Fill login details
-            await username_field.fill("md@technomachinetools.in")
-            await password_field.fill("Technotools@202")
+            await username_field.fill(MANTRA_USERNAME)
+            await password_field.fill(MANTRA_PASSWORD)
 
             print("Login details entered")
 
