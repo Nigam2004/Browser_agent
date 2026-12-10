@@ -7,7 +7,6 @@ from app.services.testing2 import handle_dialog
 from playwright.async_api import async_playwright
 from app.services.mantra_partial_field import mantra_partial_selectors
 from app.services.mantra_all_field import mantra_all_selectors
-
 load_dotenv()
 
 MANTRA_URL = os.getenv("MANTRA_URL")
@@ -30,7 +29,6 @@ async def open_mantra_portal():
         page = await browser.new_page()
         page.on("dialog",handle_dialog)
         
-       
         try:
             # Open portal
             await page.goto(
@@ -91,7 +89,7 @@ async def open_mantra_portal():
             await page.wait_for_timeout(3000)
             if not MANTRA_AADHAAR:
                 raise ValueError("MANTRA_AADHAAR missing in .env")
-            await page.locator("#AadharCard").press_sequentially("388780287998",delay=500)
+            await page.locator("#AadharCard").press_sequentially("822391475185",delay=500)
             await page.wait_for_timeout(1000)
             await page.locator("#AadharCard").press("Tab")
             await page.wait_for_timeout(5000)
