@@ -19,9 +19,28 @@ async def select_date_picker(page, dob: str,selector:str):
     ).click()
 
     # Step 3: Select year
-    await picker.locator(
+    year_locator = picker.locator(
         ".datepicker-years span.year"
-    ).filter(has_text=year).click()
+    )
+
+    for _ in range(30):
+
+        matching_year = year_locator.filter(
+            has_text=re.compile(rf"^{year}$")
+        )
+
+        if await matching_year.count() > 0:
+            break
+
+        # Move to previous decade
+        await picker.locator(
+            ".datepicker-years th.prev"
+        ).click()
+
+    else:
+            raise Exception(f"Year {year} not found")
+    
+    await matching_year.click()
 
     # Step 4: Select month
     month_names = {

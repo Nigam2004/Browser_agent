@@ -69,7 +69,7 @@ async def ask_hr_to_retry_login(state: BrowserAgentState) -> dict:
 
 
 async def open_add_worker_page(state: BrowserAgentState) -> dict:
-    return await open_add_worker(state["thread_id"])
+    return await open_add_worker(state)
 
 
 async def verify_add_worker_page(state: BrowserAgentState) -> dict:

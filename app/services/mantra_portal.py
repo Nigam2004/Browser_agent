@@ -149,8 +149,8 @@ async def fill_login_credentials(
     return session.page.url
 
 
-async def open_add_worker(thread_id: str) -> dict:
-    session = get_session(thread_id)
+async def open_add_worker(state: dict) -> dict:
+    session = get_session(state["thread_id"])
     page = session.page
     page.on("dialog",handle_dialog)
     async with session.lock:
@@ -168,10 +168,10 @@ async def open_add_worker(thread_id: str) -> dict:
         value = await first_name.input_value()
         if value.strip():
             print("First Name field is filled:", value)
-            await mantra_partial_selectors(page)
+            await mantra_partial_selectors(page,state["worker_profile"])
         else:
             print("First Name field is empty")
-            await mantra_all_selectors(page)
+            await mantra_all_selectors(page,state["worker_profile"])
 
 
     print("Current URL:", page.url)

@@ -1,64 +1,65 @@
 from app.services.date_picker import select_date_picker
-async def mantra_all_selectors(page):
+async def mantra_all_selectors(page,worker_profile:dict):
         try:
-            await page.locator("#FirstName").press_sequentially("nigam",delay=500)
-            await page.locator("#MiddleName").press_sequentially("")
-            await page.locator("#LastName").press_sequentially("bisoyi",delay=500)
-            await page.get_by_role("textbox", name="Contact Number*").fill("7606995528")
+            await page.locator("#FirstName").press_sequentially(worker_profile["First Name"],delay=150)
+            await page.locator("#MiddleName").press_sequentially(worker_profile["Middle Name"])
+            await page.locator("#LastName").press_sequentially(worker_profile["Last Name"],delay=150)
+            await page.get_by_role("textbox", name="Contact Number*").fill(worker_profile["Contact Number"])
             ##gender selection
             await page.locator("#divGender").get_by_role("link", name="Please Select").click()
-            await page.get_by_role("combobox", name="Gender", exact=True).fill("female")
+            await page.get_by_role("combobox", name="Gender", exact=True).fill(worker_profile["Gender"])
             await page.get_by_role("combobox", name="Gender", exact=True).press("Enter")
             #dob date picker
-            await select_date_picker(page, "01/04/2004","#DOB")
+            await select_date_picker(page, worker_profile["Date Of Birth"],"#DOB")
             #doj date picker
-            await select_date_picker(page, "12/11/2026","#DOJ")
+            await select_date_picker(page, worker_profile["Date Of Joining"],"#DOJ")
             #doj date picker
-            await page.get_by_role("textbox", name="Date Of Deployment*").click()
+            # await page.get_by_role("textbox", name="Date Of Deployment*").click()
             #old gate pass fill
-            await page.get_by_role("textbox", name="Old Gate-Pass Id**").fill("1234567")
+            # await page.get_by_role("textbox", name="Old Gate-Pass Id**").fill("1234567")
             #father name fill
-            await page.get_by_role("textbox", name="Father Name*").fill("SANU PRADHAN")
+            await page.get_by_role("textbox", name="Father Name*").fill(worker_profile["Father Name"])
             #marital status selection
             await page.locator("#s2id_MaritalStatus").get_by_role("link", name="Please Select").click()
             await page.get_by_role("combobox", name="Marital Status*").click()
-            await page.get_by_role("combobox", name="Marital Status*").fill("married")
+            await page.get_by_role("combobox", name="Marital Status*").fill("single")
+            # worker_profile["Marital Status"]
             await page.get_by_role("combobox", name="Marital Status*").press("Enter")
             #princple employer
             await page.locator("#divCompCode").get_by_role("link", name="Please Select").click()
-            await page.locator("#s2id_autogen10_search").fill("jindal steel odisha")
+            await page.locator("#s2id_autogen10_search").fill(worker_profile["Princple employer"])
             await page.locator("#s2id_autogen10_search").press("Enter")
             await page.wait_for_timeout(2000)
             #pland details
             await page.locator("#s2id_Plant > .select2-choice").click()
-            await page.get_by_role("combobox", name="PlantPlant*Height Pass").fill("iron")
+            await page.get_by_role("combobox", name="PlantPlant*Height Pass").fill(worker_profile["Plant"])
             await page.get_by_role("combobox", name="PlantPlant*Height Pass").press("Enter")
             await page.wait_for_timeout(2000)
             #entity type
             await page.locator("#divEntityType").get_by_role("link", name="Please Select").click()
-            await page.locator("#s2id_autogen6_search").fill("worker")
+            await page.locator("#s2id_autogen6_search").fill(worker_profile["Entity Type"])
             await page.locator("#s2id_autogen6_search").press("Enter")
             await page.wait_for_timeout(2000)
             #designation
             await page.locator("#s2id_Designation > .select2-choice").click()
-            await page.get_by_role("combobox", name="Designation", exact=True).fill("hr")
+            await page.get_by_role("combobox", name="Designation", exact=True).fill(worker_profile["Designation"])
             await page.get_by_role("combobox", name="Designation", exact=True).press("Enter")
             await page.wait_for_timeout(2000)
             #shift
             await page.locator("#s2id_Shift > .select2-choice").click()
-            await page.locator("#s2id_autogen14_search").fill("g")
+            await page.locator("#s2id_autogen14_search").fill(worker_profile["Shift"])
             await page.locator("#s2id_autogen14_search").press("Enter")
             await page.wait_for_timeout(2000)
             #pf details
             await page.get_by_role("link", name="Please Select").first.click()
-            await page.locator("#s2id_autogen59_search").fill("avail")
+            await page.locator("#s2id_autogen59_search").fill(worker_profile["PF Type"])
             await page.locator("#s2id_autogen59_search").press("Enter")
-            await page.get_by_role("textbox", name="PF Member ID*").fill("APKKP16079000000010265")
-            await page.get_by_role("textbox", name="UAN *").fill("101242580176")
+            await page.get_by_role("textbox", name="PF Member ID*").fill(worker_profile["PF Member ID"])
+            await page.get_by_role("textbox", name="UAN *").fill( worker_profile["UAN"])
             await page.wait_for_timeout(2000)
             #blood group
             await page.get_by_role("link", name="Please Select").first.click()
-            await page.locator("#s2id_autogen29_search").fill("a+")
+            await page.locator("#s2id_autogen29_search").fill(worker_profile["Blood Group"])
             await page.locator("#s2id_autogen29_search").press("Enter")
             await page.wait_for_timeout(2000)
             #work order
@@ -68,21 +69,21 @@ async def mantra_all_selectors(page):
             await page.wait_for_timeout(2000)
             #manpower type
             await page.locator("#s2id_WorkOrderSubType > .select2-choice").click()
-            await page.locator("#s2id_autogen32_search").fill("Approved Manpower")
+            await page.locator("#s2id_autogen32_search").fill(worker_profile["Manpower Type"])
             await page.locator("#s2id_autogen32_search").press("Enter")
             await page.wait_for_timeout(2000)
             #hight pass
             await page.locator("#ISHeightPassRequired").click()
             await page.wait_for_timeout(1000)
             #emergency contact number
-            await page.locator("#EmergencyContactNo").fill("8511283107")
+            await page.locator("#EmergencyContactNo").fill(worker_profile["Emergency Contact Number"])
             await page.wait_for_timeout(1000)
             #bank details
             await page.get_by_role("link", name="Please Select").first.click()
-            await page.locator("#s2id_autogen28_search").fill("Karnataka Bank")
+            await page.locator("#s2id_autogen28_search").fill(worker_profile["Bank Name"])
             await page.locator("#s2id_autogen28_search").press("Enter")
-            await page.locator("#BankAccountNo").fill("0332500101244201")
-            await  page.locator("#IFSCNo").fill("KARB0000033")
+            await page.locator("#BankAccountNo").fill(worker_profile["Bank Account Number"])
+            await  page.locator("#IFSCNo").fill(worker_profile["IFSC Code"])
             await page.wait_for_timeout(2000)
             #qualification
             await page.locator("#s2id_Qualification").get_by_role("link", name="Please Select").click()
@@ -91,19 +92,22 @@ async def mantra_all_selectors(page):
             await page.get_by_role("textbox", name="Qualification Grade").fill("1st class")
             await page.wait_for_timeout(2000)
             #nomini details
-            await page.get_by_role("textbox", name="Nominee Name *").fill("babu bisoyi")
-            await page.get_by_role("textbox", name="Nominee Relation").fill("father")
+            await page.get_by_role("textbox", name="Nominee Name *").fill(worker_profile["Nominee Name"])
+            await page.get_by_role("textbox", name="Nominee Relation").fill(worker_profile["Nominee Relation"]
+)
             await page.wait_for_timeout(2000)
             #nationality
             await page.locator("#s2id_Nationality").get_by_role("link", name="Please Select").click()
-            await page.locator("#s2id_autogen46_search").fill("india")
+            await page.locator("#s2id_autogen46_search").fill(worker_profile["Nationality"]
+)
             await page.locator("#s2id_autogen46_search").press("Enter")
             await page.wait_for_timeout(2000)
             #esic
             await page.get_by_role("link", name="Please Select").first.click()
-            await page.locator("#s2id_autogen49_search").fill("esic")
+            await page.locator("#s2id_autogen49_search").fill(worker_profile["Insurance Type"])
             await page.locator("#s2id_autogen49_search").press("Enter")
-            await page.locator("#ESIC").fill("4405162783")
+            await page.locator("#ESIC").fill(worker_profile["ESIC Number"]
+)
             await page.wait_for_timeout(2000)
             #experience
             await page.locator("#Experienceyrs").fill("2")
