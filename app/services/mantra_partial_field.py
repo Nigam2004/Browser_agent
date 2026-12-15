@@ -149,8 +149,8 @@ async def mantra_partial_selectors(page,worker_profile:dict):
             await page.get_by_role("textbox", name="Present Village* Present").fill(worker_profile["Present Tehsil"])
             await page.get_by_role("textbox", name="Present Post*").fill(worker_profile["Present Post"])
             await page.locator("#PresPincode").fill(worker_profile["Present Pincode"])
-            # # same as present addres 
-            # # await page.locator("#chkSameAsPresent").click()
+            # same as present addres 
+            # await page.locator("#chkSameAsPresent").click()
         
             #choose picture
             await page.get_by_role("button", name="Choose File").set_input_files("images\Screenshot 2026-11-25 114113.png")
