@@ -67,3 +67,14 @@ def build_agent():
 
 
 agent = build_agent()
+
+# Plan
+# --------------------------
+#retry login flow change
+#after add worker page opened chl for adhar_details_found
+#if found then make separate mantra-partial node
+#if not found then make separate mantra_all node
+#then make a node for all the document upload 
+#make separate schema for submit
+#final testing
+
