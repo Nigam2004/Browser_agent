@@ -97,10 +97,10 @@ async def open_mantra_portal():
             value = await first_name.input_value()
             if value.strip():
                 print("First Name field is filled:", value)
-                await mantra_partial_selectors(page)
+                # await mantra_partial_selectors(page)
             else:
                  print("First Name field is empty")
-                 await mantra_all_selectors(page)
+                #  await mantra_all_selectors(page)
 
             print("Current URL:", page.url)
             print("Page title:", await page.title())
