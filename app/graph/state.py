@@ -1,9 +1,13 @@
-from typing import TypedDict,Any
+from typing import TypedDict,Any,Optional
 
 
 class BrowserAgentState(TypedDict, total=False):
     thread_id: str
     document_thread_id: str
+    documents: list[dict]
+    image_path: Optional[str]
+    image_uploaded: bool
+    documents_uploaded: bool
     worker_profile: dict[str, Any]
     login_url: str
     captcha_found: bool
@@ -13,4 +17,4 @@ class BrowserAgentState(TypedDict, total=False):
     retry_count: int
     add_worker_opened: bool
     first_field: dict
-    portal_status: str
+    status: str

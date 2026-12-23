@@ -8,6 +8,8 @@ from app.graph.nodes import (
     open_add_worker_page,
     open_mantra_login,
     # verify_add_worker_page,
+    ask_hr_for_worker_image,
+    upload_worker_documents,
     verify_login,
 )
 from app.graph.state import BrowserAgentState
@@ -31,6 +33,8 @@ def build_agent():
     builder.add_node("verify_login", verify_login)
     builder.add_node("ask_hr_to_retry_login", ask_hr_to_retry_login)
     builder.add_node("open_add_worker_page", open_add_worker_page)
+    builder.add_node("ask_hr_for_worker_image",ask_hr_for_worker_image)
+    builder.add_node("upload_worker_documents",upload_worker_documents)
     # builder.add_node("verify_add_worker_page", verify_add_worker_page)
 
     builder.add_edge(START, "open_mantra_login")
@@ -59,9 +63,10 @@ def build_agent():
 
     # After HR supplies corrected credentials, re-check CAPTCHA before clicking Login.
     builder.add_edge("ask_hr_to_retry_login", "check_captcha")
-    builder.add_edge("open_add_worker_page", END)
+    builder.add_edge("open_add_worker_page", "ask_hr_for_worker_image")
+    builder.add_edge("ask_hr_for_worker_image", "upload_worker_documents")
     # builder.add_edge("open_add_worker_page", "verify_add_worker_page")
-    # builder.add_edge("verify_add_worker_page", END)
+    builder.add_edge("upload_worker_documents", END)
 
     return builder.compile(checkpointer=create_checkpointer())
 

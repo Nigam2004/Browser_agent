@@ -1,6 +1,7 @@
 from langgraph.types import interrupt
 
 from app.graph.state import BrowserAgentState
+from app.services.document_uploader import mantra_doc_loader
 from app.services.mantra_portal import (
     capture_captcha,
     click_login as submit_login,
@@ -70,6 +71,40 @@ async def ask_hr_to_retry_login(state: BrowserAgentState) -> dict:
 
 async def open_add_worker_page(state: BrowserAgentState) -> dict:
     return await open_add_worker(state)
+
+
+async def ask_hr_for_worker_image(state:BrowserAgentState):
+
+    image_path = state.get("image_path")
+
+    # If image is already provided, continue
+    if image_path:
+        return {}
+
+    # Pause workflow and ask HR for image
+    image_response = interrupt({
+        "action": "upload_worker_image",
+        "message": "Please upload the worker photograph.",
+        "required": True
+    })
+
+    return {
+        "image_path": image_response["image_path"],
+        "image_uploaded": True
+    }
+
+async def upload_worker_documents(state:BrowserAgentState):
+
+    image_path = state.get("image_path")
+    if not image_path:
+        raise ValueError("Worker image is missing.")
+
+    result = await mantra_doc_loader(state)
+
+    return {
+        "documents_uploaded": result["success"],
+        "status": "completed"
+    }
 
 
 async def verify_add_worker_page(state: BrowserAgentState) -> dict:

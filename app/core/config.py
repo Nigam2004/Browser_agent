@@ -30,3 +30,4 @@ class Settings:
 
 settings = Settings()
 settings.screenshots_dir.mkdir(parents=True, exist_ok=True)
+settings.data_dir.mkdir(parents=True, exist_ok=True)

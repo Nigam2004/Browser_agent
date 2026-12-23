@@ -1,10 +1,12 @@
 from uuid import uuid4
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException,UploadFile, File
+from pathlib import Path
 from langgraph.types import Command
 from app.schemas.browser import BrowserStartRequest
 from app.graph.workflow import agent
 from app.core.database import db
 from app.schemas.session import CaptchaSubmission, LoginRetry
+from app.core.config import settings
 from app.services.browser_sessions import (
     close_all_sessions,
     close_session,
@@ -93,6 +95,64 @@ async def retry_login(thread_id: str, body: LoginRetry):
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+@router.post("/upload-image/{thread_id}")
+async def upload_worker_image(
+    thread_id: str,
+    image: UploadFile = File(...)
+):
+
+    if image.content_type not in [
+        "image/jpeg",
+        "image/png"
+    ]:
+        raise HTTPException(
+            status_code=400,
+            detail="Only JPG and PNG images are allowed."
+        )
+
+    extension = Path(image.filename or "").suffix.lower()
+
+    if extension not in [".jpg", ".jpeg", ".png"]:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid image extension."
+        )
+
+    image_path = settings.data_dir/ f"{thread_id}_{extension}"
+
+    content = await image.read()
+
+    if not content:
+        raise HTTPException(
+            status_code=400,
+            detail="Empty image file."
+        )
+
+    if len(content) > 5 * 1024 * 1024:
+        raise HTTPException(
+            status_code=400,
+            detail="Image size must not exceed 5 MB."
+        )
+
+    image_path.write_bytes(content)
+
+    # Resume the interrupted LangGraph workflow
+    result = await agent.ainvoke(
+        Command(
+            resume={
+                "image_path": str(image_path.resolve())
+            }
+        ),
+        config=thread_config(thread_id)
+    )
+
+    return {
+        "message": "Image uploaded and workflow resumed.",
+        "thread_id": thread_id,
+        "image_path": str(image_path.resolve()),
+        "workflow_status": result.get("status")
+    }
 
 
 @router.get("/sessions/{thread_id}/status")
