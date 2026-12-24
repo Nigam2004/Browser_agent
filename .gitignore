@@ -7,3 +7,4 @@ screenshots/*
 !screenshots/.gitkeep
 uploads/*
 images/*
+data/*

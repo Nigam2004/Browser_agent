@@ -5,10 +5,10 @@ class BrowserAgentState(TypedDict, total=False):
     thread_id: str
     document_thread_id: str
     documents: list[dict]
+    worker_profile: dict[str, Any]
     image_path: Optional[str]
     image_uploaded: bool
     documents_uploaded: bool
-    worker_profile: dict[str, Any]
     login_url: str
     captcha_found: bool
     captcha_image_url: str

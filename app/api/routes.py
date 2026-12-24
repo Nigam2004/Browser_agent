@@ -55,6 +55,7 @@ async def start_session(request: BrowserStartRequest):
         "thread_id": thread_id,
         "worker_profile":existing_thread["values"]["mapped_data"],
         "document_thread_id": request.document_thread_id,
+        "documents":existing_thread["values"]["documents"],
         "retry_count": 0,
         "portal_status": "started"
     }
@@ -82,7 +83,7 @@ async def submit_captcha(thread_id: str, body: CaptchaSubmission):
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
-@router.post("/sessions/{thread_id}/retry-login")
+@router.post("/sessions/retry-login/{thread_id}")
 async def retry_login(thread_id: str, body: LoginRetry):
     try:
         get_session(thread_id)
@@ -119,7 +120,7 @@ async def upload_worker_image(
             detail="Invalid image extension."
         )
 
-    image_path = settings.data_dir/ f"{thread_id}_{extension}"
+    image_path = settings.data_dir/ f"{thread_id}{extension}"
 
     content = await image.read()
 
@@ -155,7 +156,7 @@ async def upload_worker_image(
     }
 
 
-@router.get("/sessions/{thread_id}/status")
+@router.get("/sessions/status/{thread_id}")
 async def session_status(thread_id: str):
     try:
         get_session(thread_id)

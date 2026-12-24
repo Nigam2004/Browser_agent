@@ -99,7 +99,7 @@ async def verify_login(thread_id: str, login_url: str | None) -> dict:
     page = session.page
 
     try:
-        await page.wait_for_timeout(1500)
+        await page.wait_for_timeout(15000)
 
         if selectors.login_success:
             success = await page.locator(

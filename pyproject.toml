@@ -12,6 +12,7 @@ dependencies = [
     "pydantic>=2.8.0",
     "pymongo>=4.20.2",
     "pydantic-settings>=2.16.4",
+    "python-multipart>=0.0.37",
 ]
 
 [tool.uv]

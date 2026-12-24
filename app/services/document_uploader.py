@@ -5,7 +5,7 @@ DOCUMENT_TYPE_MAPPING = {
     "aadhaar": "adhar",
     "bank_passbook": "bank passbook",
     "offer_letter": "salary proof",
-    "esic": "esi",
+    "esic": "esi document",
     "pf_uan": "UAN",
 }
 
@@ -19,7 +19,7 @@ async def select_document_type(page, document_name: str):
 
     # Find the currently active Select2 search input
     search_input = page.locator(
-        ".select2-drop-active input.select2-input"
+        "#s2id_autogen27_search"
     )
 
     await search_input.fill(document_name)
@@ -29,7 +29,7 @@ async def select_document_type(page, document_name: str):
         ".select2-drop-active .select2-result-label"
     ).filter(has_text=document_name)
 
-    await option.last.click()
+    await option.click()
 
 
 async def mantra_doc_loader(state):
@@ -85,25 +85,19 @@ async def mantra_doc_loader(state):
             print(f"Uploading: {document['filename']}")
 
             # Select document category
-            await select_document_type(
-                page,
-                portal_document_name
-            )
+            await select_document_type(page,portal_document_name)
 
             # Upload PDF
             # Verify this selector points to the document file input
-            file_inputs = page.locator(
-                'input[type="file"]'
-            )
+            file_inputs = page.get_by_text("Upload Document *")
 
             await file_inputs.last.set_input_files(
                 str(pdf_file.resolve())
             )
 
             # Click upload button
-            await page.get_by_title(
-                "Upload Document"
-            ).click()
+            await page.get_by_title("Upload Document").click()
+            await page.wait_for_timeout(5000)
 
             print(
                 f"Uploaded successfully: {document['filename']}"
@@ -118,10 +112,7 @@ async def mantra_doc_loader(state):
         )
 
         # Save worker
-        await page.get_by_role(
-            "button",
-            name="   Save"
-        ).click()
+        await page.get_by_role("button",name="   Save").click()
 
         print("All documents processed.")
 
