@@ -55,7 +55,7 @@ async def open_login(thread_id: str) -> dict:
 
 async def capture_captcha(thread_id: str) -> dict:
     session = get_session(thread_id)
-    image = session.page.locator(selectors.captcha_image)
+    image = session.page.locator("#imgcaptcha")
 
     try:
         found = await image.is_visible(timeout=2500)
@@ -151,6 +151,8 @@ async def fill_login_credentials(
 
 async def open_add_worker(state: dict) -> dict:
     session = get_session(state["thread_id"])
+    worker_adhaar_number=state["worker_profile"]["Adhaar Number"]
+    # "822391475185"
     page = session.page
     page.on("dialog",handle_dialog)
     async with session.lock:
@@ -161,7 +163,7 @@ async def open_add_worker(state: dict) -> dict:
            )
         await page.get_by_role("button", name=" Add").click()
         await page.wait_for_timeout(5000)
-        await page.locator("#AadharCard").press_sequentially("822391475185",delay=150)
+        await page.locator("#AadharCard").press_sequentially(worker_adhaar_number,delay=150)
         await page.locator("#AadharCard").press("Tab")
         await page.wait_for_timeout(5000)
         first_name=page.locator("#FirstName")

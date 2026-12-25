@@ -13,7 +13,7 @@ async def mantra_partial_selectors(page,worker_profile:dict):
             await page.locator("#divCompCode").get_by_role("link", name="Please Select").click()
             await page.locator("#s2id_autogen10_search").fill(worker_profile["Princple employer"])
             await page.locator("#s2id_autogen10_search").press("Enter")
-            await page.wait_for_timeout(2000)
+            await page.wait_for_timeout(3000)
             #plantd details
             await page.locator("#s2id_Plant > .select2-choice").click()
             await page.get_by_role("combobox", name="PlantPlant*Height Pass").fill(worker_profile["Plant"])
@@ -131,7 +131,7 @@ async def mantra_partial_selectors(page,worker_profile:dict):
             await page.get_by_role("spinbutton", name="Amount*").fill(worker_profile["Amount"])
             await page.get_by_role("spinbutton", name="Minimum Wages Per Day*").fill(worker_profile["Minimum Wages Per Day"])
             await page.locator("#WageSpecialAllowance").fill(worker_profile["Wage Special Allowance"])
-            await page.wait_for_timeout(2000)
+            await page.wait_for_timeout(1000)
             # #present address
             await page.get_by_text("Present Country* Please").click()
             await page.locator("#s2id_autogen36_search").press_sequentially(worker_profile["Present Country"],delay=150)
