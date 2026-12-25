@@ -151,6 +151,7 @@ async def mantra_partial_selectors(page,worker_profile:dict):
             await page.locator("#PresPincode").fill(worker_profile["Present Pincode"])
             # same as present addres 
             # await page.locator("#chkSameAsPresent").click()
+            # await page.pause()
         except Exception as exc:
                 print("Portal automation error:", str(exc))
         

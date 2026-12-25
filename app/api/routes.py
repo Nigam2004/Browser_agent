@@ -97,7 +97,7 @@ async def retry_login(thread_id: str, body: LoginRetry):
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
-@router.post("/upload-image/{thread_id}")
+@router.post("/sessions/upload-image/{thread_id}")
 async def upload_worker_image(
     thread_id: str,
     image: UploadFile = File(...)
